@@ -47,7 +47,9 @@
     "resetConfirmTitle": "データのリセット",
     "resetConfirmMessage": "すべての製品、薬、設定が永久に削除されます。この操作は取り消せません。よろしいですか？",
     "shareApp": "アプリを共有",
-    "shareMessage": "FreshTrack で賞味期限を追跡して無駄を防いでいます！あなたも試してみてください：https://play.google.com/store/apps/details?id=com.freshtrack.pro.global"
+    "shareMessage": "FreshTrack で賞味期限を追跡して無駄を防いでいます！あなたも試してみてください：https://play.google.com/store/apps/details?id=com.freshtrack.pro.global",
+    "about": "アプリについて",
+    "version": "バージョン"
   },
   "home": {
     "exitToast": "もう一度押して終了",
@@ -75,7 +77,22 @@
       "noProducts": "製品がまだ追加されていません",
       "noCategoryProducts": "{{category}} に製品はありません",
       "suggestion": "別のキーワードで検索するか、フィルターをクリアしてください。",
-      "addFirst": "右下の + ボタンをタップして、最初の製品を追加しましょう！ 🚀"
+      "addFirst": "下の + ボタンで最初の製品を追加するか、服薬管理を開いてください！",
+      "addProduct": "製品を追加",
+      "addMed": "服薬管理"
+    },
+    "medsButton": "お薬",
+    "guide": {
+      "title": "クイックガイド",
+      "subtitle": "FreshTrack の使い方",
+      "step1Title": "1. 賞味期限の追跡",
+      "step1Desc": "右下の + をタップして製品を登録するかバーコードをスキャンすると、期限前に通知が届きます。",
+      "step2Title": "2. 服薬リマインダー",
+      "step2Desc": "右上の「お薬」から薬と服用時間を登録できます。飲んだ薬はワンタップで記録できます。",
+      "step3Title": "3. 通知とバックアップ",
+      "step3Desc": "期限間近の製品や毎日の服用状況を確認し、設定からいつでもデータをバックアップできます。",
+      "gotIt": "了解",
+      "openMeds": "お薬を開く"
     },
     "tip": {
       "title": "便利なヒント",

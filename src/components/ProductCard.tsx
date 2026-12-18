@@ -46,10 +46,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) => {
     isWarning  ? COLORS.warningLight : COLORS.safeLight;
 
   const statusText =
-    isExpired          ? t('product.status.expired', { count: Math.abs(daysLeft) }) :
-    daysLeft === 0     ? t('product.status.today') :
-    daysLeft === 1     ? t('product.status.tomorrow') :
-                         t('product.status.daysLeft', { count: daysLeft });
+    isExpired          ? t('details.status.expired', { count: Math.abs(daysLeft) }) :
+    daysLeft === 0     ? t('details.status.today') :
+    daysLeft === 1     ? t('details.status.tomorrow') :
+                         t('details.status.daysLeft', { count: daysLeft });
 
   const statusIcon =
     isExpired  ? 'alert-circle'   as const :

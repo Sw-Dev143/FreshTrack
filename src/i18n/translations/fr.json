@@ -47,7 +47,9 @@
     "resetConfirmTitle": "Réinitialiser les données",
     "resetConfirmMessage": "Tous vos produits, médicaments et paramètres seront définitivement supprimés. Cette action ne peut pas être annulée. Êtes-vous sûr ?",
     "shareApp": "Partager l'application",
-    "shareMessage": "Je suis en train de suivre les dates d'expiration et d'éviter le gaspillage avec FreshTrack ! Vous devriez l'essayer aussi : https://play.google.com/store/apps/details?id=com.freshtrack.pro.global"
+    "shareMessage": "Je suis en train de suivre les dates d'expiration et d'éviter le gaspillage avec FreshTrack ! Vous devriez l'essayer aussi : https://play.google.com/store/apps/details?id=com.freshtrack.pro.global",
+    "about": "À propos",
+    "version": "Version"
   },
   "home": {
     "exitToast": "Appuyez à nouveau pour quitter",
@@ -75,7 +77,22 @@
       "noProducts": "Aucun produit ajouté pour le moment",
       "noCategoryProducts": "Aucun produit dans {{category}}",
       "suggestion": "Essayez une autre recherche ou effacez les filtres.",
-      "addFirst": "Appuyez sur le bouton + en bas à droite pour ajouter votre premier produit ! 🚀"
+      "addFirst": "Appuyez sur + ci-dessous pour ajouter un produit ou ouvrir le suivi des médicaments !",
+      "addProduct": "Ajouter Produit",
+      "addMed": "Médicaments"
+    },
+    "medsButton": "Médocs",
+    "guide": {
+      "title": "Guide Rapide",
+      "subtitle": "Comment utiliser FreshTrack",
+      "step1Title": "1. Suivi des dates d'expiration",
+      "step1Desc": "Appuyez sur + en bas à droite, ajoutez un produit ou scannez son code-barres pour être alerté avant qu'il ne se périme.",
+      "step2Title": "2. Rappel de médicaments",
+      "step2Desc": "Appuyez sur 'Médocs' en haut à droite pour ajouter vos traitements et horaires. Cochez chaque prise d'un geste.",
+      "step3Title": "3. Alertes & Sauvegarde",
+      "step3Desc": "Surveillez les produits proches de l'expiration et sauvegardez vos données à tout moment dans les Paramètres.",
+      "gotIt": "Compris",
+      "openMeds": "Voir Médocs"
     },
     "tip": {
       "title": "Astuce",

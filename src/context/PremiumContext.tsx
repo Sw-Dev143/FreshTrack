@@ -1,5 +1,4 @@
-import React, { createContext, useState, useEffect, useContext } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, { createContext, useState, useContext } from 'react';
 
 type PremiumContextType = {
   isPremium: boolean;
@@ -12,29 +11,11 @@ const PremiumContext = createContext<PremiumContextType>({
 });
 
 export const PremiumProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [isPremium, setIsPremium] = useState(false);
-
-  useEffect(() => {
-    const checkPremiumStatus = async () => {
-      try {
-        const storedStatus = await AsyncStorage.getItem('@premium_status');
-        if (storedStatus === 'true') {
-          setIsPremium(true);
-        }
-      } catch (e) {
-        console.error('Error reading premium status', e);
-      }
-    };
-    checkPremiumStatus();
-  }, []);
+  // Pro / IAP is temporarily disabled until Google Play Billing is enabled
+  const [isPremium] = useState(false);
 
   const unlockPremium = async () => {
-    try {
-      await AsyncStorage.setItem('@premium_status', 'true');
-      setIsPremium(true);
-    } catch (e) {
-      console.error('Error saving premium status', e);
-    }
+    // Disabled temporarily
   };
 
   return (

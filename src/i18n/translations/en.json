@@ -47,7 +47,9 @@
     "resetConfirmTitle": "Reset Data",
     "resetConfirmMessage": "All your products, medications, and settings will be permanently deleted. This action cannot be undone. Are you sure?",
     "shareApp": "Share App",
-    "shareMessage": "I'm tracking expiration dates and preventing waste with FreshTrack! You should try it too: https://play.google.com/store/apps/details?id=com.freshtrack.pro.global"
+    "shareMessage": "I'm tracking expiration dates and preventing waste with FreshTrack! You should try it too: https://play.google.com/store/apps/details?id=com.freshtrack.pro.global",
+    "about": "About",
+    "version": "Version"
   },
   "home": {
     "exitToast": "Press back again to exit",
@@ -75,7 +77,22 @@
       "noProducts": "No products added yet",
       "noCategoryProducts": "No products in {{category}}",
       "suggestion": "Try a different keyword or clear filters.",
-      "addFirst": "Tap the + button at the bottom right to add your first product! 🚀"
+      "addFirst": "Tap the + button below to add your first product, or open Medication Reminders!",
+      "addProduct": "Add Product",
+      "addMed": "Medications"
+    },
+    "medsButton": "Meds",
+    "guide": {
+      "title": "Quick Guide",
+      "subtitle": "How to use FreshTrack",
+      "step1Title": "1. Track Product Expiry",
+      "step1Desc": "Tap the + button at the bottom right, enter your product or scan its barcode, and get alerted before it spoils.",
+      "step2Title": "2. Medication Reminders",
+      "step2Desc": "Tap 'Meds' at the top right to add your medicines and dose times. Check off each dose in one tap.",
+      "step3Title": "3. Alerts & Data Backup",
+      "step3Desc": "Stay on top of expiring items and daily doses, and back up your data anytime in Settings.",
+      "gotIt": "Got It",
+      "openMeds": "Open Meds"
     },
     "tip": {
       "title": "Quick Tip",

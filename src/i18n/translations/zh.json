@@ -47,7 +47,9 @@
     "resetConfirmTitle": "重置数据",
     "resetConfirmMessage": "您的所有产品、药物和设置将被永久删除。此操作无法撤销。您确定吗？",
     "shareApp": "分享应用",
-    "shareMessage": "我正在使用 FreshTrack 追踪过期日期并防止浪费！你也应该试试：https://play.google.com/store/apps/details?id=com.freshtrack.pro.global"
+    "shareMessage": "我正在使用 FreshTrack 追踪过期日期并防止浪费！你也应该试试：https://play.google.com/store/apps/details?id=com.freshtrack.pro.global",
+    "about": "关于",
+    "version": "版本"
   },
   "home": {
     "exitToast": "再次点击返回退出应用",
@@ -75,7 +77,22 @@
       "noProducts": "尚未添加产品",
       "noCategoryProducts": "{{category}} 分类中没有产品",
       "suggestion": "请尝试不同的搜索或清除筛选。",
-      "addFirst": "点击右下角的 + 按钮添加您的第一个产品！ 🚀"
+      "addFirst": "点击下方的 + 按钮添加您的第一个产品，或打开服药提醒！",
+      "addProduct": "添加产品",
+      "addMed": "服药提醒"
+    },
+    "medsButton": "用药",
+    "guide": {
+      "title": "快速指南",
+      "subtitle": "如何使用 FreshTrack",
+      "step1Title": "1. 产品保质期追踪",
+      "step1Desc": "点击右下角 + 按钮，输入产品名称或扫描条形码，在过期前及时收到提醒。",
+      "step2Title": "2. 服药提醒",
+      "step2Desc": "点击右上角“用药”添加药品与服药时间，一键打卡记录每次服药状态。",
+      "step3Title": "3. 提醒与数据备份",
+      "step3Desc": "随时掌握临期物品与每日服药记录，并在设置中轻松备份您的所有数据。",
+      "gotIt": "知道了",
+      "openMeds": "打开用药"
     },
     "tip": {
       "title": "快速提示",

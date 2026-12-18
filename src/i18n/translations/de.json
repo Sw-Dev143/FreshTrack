@@ -47,7 +47,9 @@
     "resetConfirmTitle": "Daten zurücksetzen",
     "resetConfirmMessage": "Alle Ihre Produkte, Medikamente und Einstellungen werden dauerhaft gelöscht. Diese Aktion kann nicht rückgängig gemacht werden. Sind Sie sicher?",
     "shareApp": "App teilen",
-    "shareMessage": "Ich verfolge Ablaufdaten und vermeide Verschwendung mit FreshTrack! Das solltest du auch probieren: https://play.google.com/store/apps/details?id=com.freshtrack.pro.global"
+    "shareMessage": "Ich verfolge Ablaufdaten und vermeide Verschwendung mit FreshTrack! Das solltest du auch probieren: https://play.google.com/store/apps/details?id=com.freshtrack.pro.global",
+    "about": "Über",
+    "version": "Version"
   },
   "home": {
     "exitToast": "Erneut drücken zum Beenden",
@@ -75,7 +77,22 @@
       "noProducts": "Noch keine Produkte hinzugefügt",
       "noCategoryProducts": "Keine Produkte in {{category}}",
       "suggestion": "Versuchen Sie eine andere Suche oder löschen Sie die Filter.",
-      "addFirst": "Tippen Sie auf das + unten rechts, um Ihr erstes Produkt hinzuzufügen! 🚀"
+      "addFirst": "Tippen Sie unten auf + für Ihr erstes Produkt oder öffnen Sie die Medikamenten-Erinnerung!",
+      "addProduct": "Produkt hinzufügen",
+      "addMed": "Medikamente"
+    },
+    "medsButton": "Arznei",
+    "guide": {
+      "title": "Kurzanleitung",
+      "subtitle": "So nutzen Sie FreshTrack",
+      "step1Title": "1. Ablaufdaten verfolgen",
+      "step1Desc": "Tippen Sie unten rechts auf +, geben Sie ein Produkt ein oder scannen Sie den Barcode, um rechtzeitig erinnert zu werden.",
+      "step2Title": "2. Medikamenten-Planer",
+      "step2Desc": "Tippen Sie oben rechts auf 'Arznei', um Medikamente und Einnahmezeiten festzulegen und Dosen per Tipp abzuhaken.",
+      "step3Title": "3. Hinweise & Datensicherung",
+      "step3Desc": "Behalten Sie bald ablaufende Artikel und tägliche Dosen im Blick und sichern Sie Ihre Daten in den Einstellungen.",
+      "gotIt": "Verstanden",
+      "openMeds": "Zu Medikamenten"
     },
     "tip": {
       "title": "Kurztipp",

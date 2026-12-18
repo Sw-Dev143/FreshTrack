@@ -1,6 +1,6 @@
 import { SafeAreaView } from 'react-native-safe-area-context';
 import React, { useState, useCallback, useRef } from 'react';
-import { View, StyleSheet, FlatList, TouchableOpacity, Text, RefreshControl, Platform, Animated, TextInput, BackHandler, ToastAndroid, Alert } from 'react-native';
+import { View, StyleSheet, FlatList, TouchableOpacity, Text, RefreshControl, Platform, Animated, TextInput, BackHandler, ToastAndroid, Alert, Modal, ScrollView } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -32,6 +32,7 @@ const HomeScreen: React.FC = () => {
   const [refreshing, setRefreshing]           = useState(false);
   const [searchFocused, setSearchFocused]     = useState(false);
   const [showTip, setShowTip]                 = useState(true);
+  const [guideVisible, setGuideVisible]       = useState(false);
   const navigation = useNavigation<NavigationProp>();
   const { isPremium } = usePremium();
 
@@ -163,6 +164,14 @@ const HomeScreen: React.FC = () => {
           <View style={styles.headerButtons}>
             <TouchableOpacity
               style={[styles.iconButton, { backgroundColor: colors.surfaceAlt, borderColor: colors.border }]}
+              onPress={() => setGuideVisible(true)}
+              activeOpacity={0.75}
+            >
+              <Ionicons name="help-circle-outline" size={20} color={COLORS.primary} />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.iconButton, { backgroundColor: colors.surfaceAlt, borderColor: colors.border }]}
               onPress={handleSettings}
             >
               <Ionicons name="settings-outline" size={18} color={colors.textLight} />
@@ -176,25 +185,13 @@ const HomeScreen: React.FC = () => {
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={[styles.medButton, { backgroundColor: COLORS.pharmacyLight }]}
+              style={[styles.medPillButton, { backgroundColor: COLORS.pharmacy }]}
               onPress={() => navigation.navigate('Medications')}
+              activeOpacity={0.85}
             >
-              <Ionicons name="medkit-outline" size={18} color={COLORS.pharmacy} />
+              <Ionicons name="medkit" size={15} color="#FFF" />
+              <Text style={styles.medPillText}>{t('home.medsButton')}</Text>
             </TouchableOpacity>
-
-            {!isPremium ? (
-              <TouchableOpacity onPress={() => navigation.navigate('Paywall')} activeOpacity={0.8}>
-                <LinearGradient colors={COLORS.gradientWarm} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.proButton}>
-                  <Ionicons name="diamond" size={14} color="#FFF" />
-                  <Text style={styles.proButtonText}>{t('common.pro')}</Text>
-                </LinearGradient>
-              </TouchableOpacity>
-            ) : (
-              <View style={styles.proBadge}>
-                <Ionicons name="diamond" size={14} color={COLORS.primary} />
-                <Text style={[styles.proBadgeText, { color: COLORS.primary }]}>{t('common.pro')}</Text>
-              </View>
-            )}
           </View>
         </View>
 
@@ -275,6 +272,26 @@ const HomeScreen: React.FC = () => {
                     : t('home.empty.addFirst')
                 }
               </Text>
+              {selectedCategory === 'all' && !searchQuery && (
+                <View style={styles.emptyActionsRow}>
+                  <TouchableOpacity
+                    style={[styles.emptyActionBtn, { backgroundColor: COLORS.primary }]}
+                    onPress={() => navigation.navigate('AddProduct', {})}
+                    activeOpacity={0.85}
+                  >
+                    <Ionicons name="add-circle-outline" size={18} color="#FFF" />
+                    <Text style={styles.emptyActionText}>{t('home.empty.addProduct')}</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={[styles.emptyActionBtn, { backgroundColor: COLORS.pharmacy }]}
+                    onPress={() => navigation.navigate('Medications')}
+                    activeOpacity={0.85}
+                  >
+                    <Ionicons name="medkit-outline" size={18} color="#FFF" />
+                    <Text style={styles.emptyActionText}>{t('home.empty.addMed')}</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
             </View>
           ) : null
         }
@@ -303,6 +320,84 @@ const HomeScreen: React.FC = () => {
           />
         </View>
       )}
+
+      {/* Quick Guide Modal */}
+      <Modal
+        visible={guideVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setGuideVisible(false)}
+      >
+        <View style={styles.guideOverlay}>
+          <View style={[styles.guideCard, { backgroundColor: colors.surface }]}>
+            <View style={styles.guideHeader}>
+              <View style={[styles.guideHeaderIcon, { backgroundColor: COLORS.primary + '15' }]}>
+                <Ionicons name="compass-outline" size={24} color={COLORS.primary} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={[styles.guideTitle, { color: colors.secondary }]}>{t('home.guide.title')}</Text>
+                <Text style={[styles.guideSubtitle, { color: colors.textLight }]}>{t('home.guide.subtitle')}</Text>
+              </View>
+              <TouchableOpacity onPress={() => setGuideVisible(false)} style={styles.guideCloseBtn}>
+                <Ionicons name="close" size={22} color={colors.textLight} />
+              </TouchableOpacity>
+            </View>
+
+            <ScrollView style={styles.guideStepsScroll} showsVerticalScrollIndicator={false}>
+              <View style={[styles.guideStepRow, { backgroundColor: colors.surfaceAlt }]}>
+                <View style={[styles.guideStepBadge, { backgroundColor: COLORS.primary + '20' }]}>
+                  <Ionicons name="barcode-outline" size={20} color={COLORS.primary} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.guideStepTitle, { color: colors.secondary }]}>{t('home.guide.step1Title')}</Text>
+                  <Text style={[styles.guideStepDesc, { color: colors.textLight }]}>{t('home.guide.step1Desc')}</Text>
+                </View>
+              </View>
+
+              <View style={[styles.guideStepRow, { backgroundColor: colors.surfaceAlt }]}>
+                <View style={[styles.guideStepBadge, { backgroundColor: COLORS.pharmacy + '20' }]}>
+                  <Ionicons name="medkit-outline" size={20} color={COLORS.pharmacy} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.guideStepTitle, { color: colors.secondary }]}>{t('home.guide.step2Title')}</Text>
+                  <Text style={[styles.guideStepDesc, { color: colors.textLight }]}>{t('home.guide.step2Desc')}</Text>
+                </View>
+              </View>
+
+              <View style={[styles.guideStepRow, { backgroundColor: colors.surfaceAlt }]}>
+                <View style={[styles.guideStepBadge, { backgroundColor: COLORS.warning + '20' }]}>
+                  <Ionicons name="notifications-outline" size={20} color={COLORS.warning} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.guideStepTitle, { color: colors.secondary }]}>{t('home.guide.step3Title')}</Text>
+                  <Text style={[styles.guideStepDesc, { color: colors.textLight }]}>{t('home.guide.step3Desc')}</Text>
+                </View>
+              </View>
+            </ScrollView>
+
+            <View style={styles.guideFooter}>
+              <TouchableOpacity
+                style={[styles.guideSecondaryBtn, { backgroundColor: COLORS.pharmacy }]}
+                onPress={() => {
+                  setGuideVisible(false);
+                  navigation.navigate('Medications');
+                }}
+                activeOpacity={0.85}
+              >
+                <Ionicons name="medkit" size={16} color="#FFF" />
+                <Text style={styles.guideBtnText}>{t('home.guide.openMeds')}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.guidePrimaryBtn, { backgroundColor: COLORS.primary }]}
+                onPress={() => setGuideVisible(false)}
+                activeOpacity={0.85}
+              >
+                <Text style={styles.guideBtnText}>{t('home.guide.gotIt')}</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };
@@ -392,10 +487,19 @@ const styles = StyleSheet.create({
   },
   proBadgeText: { fontWeight: '800', fontSize: 12 },
   headerButtons: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  medButton: {
-    width: 38, height: 38, borderRadius: 19,
-    justifyContent: 'center', alignItems: 'center',
+  medPillButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 20,
+    gap: 5,
     ...SHADOWS.sm,
+  },
+  medPillText: {
+    color: '#FFF',
+    fontWeight: '800',
+    fontSize: 12,
   },
   statsRow: { flexDirection: 'row', gap: 8, paddingBottom: 2 },
 
@@ -493,6 +597,125 @@ const styles = StyleSheet.create({
   },
   tipTitle: { flex: 1, fontSize: 14, fontWeight: '800' },
   tipBody: { fontSize: 13, lineHeight: 18, fontWeight: '500', marginLeft: 36 },
+
+  // Empty state quick actions
+  emptyActionsRow: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: SIZES.lg,
+    width: '100%',
+    justifyContent: 'center',
+  },
+  emptyActionBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 13,
+    paddingHorizontal: 12,
+    borderRadius: SIZES.radius,
+    ...SHADOWS.sm,
+  },
+  emptyActionText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '800',
+  },
+
+  // Quick Guide Modal
+  guideOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.55)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: SIZES.lg,
+  },
+  guideCard: {
+    width: '100%',
+    maxHeight: '85%',
+    borderRadius: SIZES.radius_lg,
+    padding: SIZES.lg,
+    ...SHADOWS.lg,
+  },
+  guideHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: SIZES.md,
+  },
+  guideHeaderIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  guideTitle: {
+    fontSize: 18,
+    fontWeight: '900',
+  },
+  guideSubtitle: {
+    fontSize: 13,
+    fontWeight: '500',
+    marginTop: 2,
+  },
+  guideCloseBtn: {
+    padding: 4,
+  },
+  guideStepsScroll: {
+    marginBottom: SIZES.md,
+  },
+  guideStepRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+    padding: SIZES.md,
+    borderRadius: SIZES.radius,
+    marginBottom: SIZES.sm,
+  },
+  guideStepBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  guideStepTitle: {
+    fontSize: 14,
+    fontWeight: '800',
+    marginBottom: 3,
+  },
+  guideStepDesc: {
+    fontSize: 13,
+    lineHeight: 19,
+    fontWeight: '500',
+  },
+  guideFooter: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  guideSecondaryBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 13,
+    borderRadius: SIZES.radius,
+  },
+  guidePrimaryBtn: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 13,
+    borderRadius: SIZES.radius,
+  },
+  guideBtnText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '800',
+  },
 });
 
 export default HomeScreen;

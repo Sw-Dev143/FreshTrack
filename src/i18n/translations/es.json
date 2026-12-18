@@ -47,7 +47,9 @@
     "resetConfirmTitle": "Restablecer datos",
     "resetConfirmMessage": "Todos sus productos, medicamentos y ajustes se eliminarán permanentemente. Esta acción no se puede deshacer. ¿Está seguro?",
     "shareApp": "Compartir aplicación",
-    "shareMessage": "¡Estoy haciendo un seguimiento de las fechas de vencimiento y evitando el desperdicio con FreshTrack! Tú también deberías probarlo: https://play.google.com/store/apps/details?id=com.freshtrack.pro.global"
+    "shareMessage": "¡Estoy haciendo un seguimiento de las fechas de vencimiento y evitando el desperdicio con FreshTrack! Tú también deberías probarlo: https://play.google.com/store/apps/details?id=com.freshtrack.pro.global",
+    "about": "Acerca de",
+    "version": "Versión"
   },
   "home": {
     "exitToast": "Presiona atrás de nuevo para salir",
@@ -75,7 +77,22 @@
       "noProducts": "Aún no has añadido productos",
       "noCategoryProducts": "No hay productos en {{category}}",
       "suggestion": "Intenta con otra búsqueda o limpia los filtros.",
-      "addFirst": "¡Toca el botón + abajo a la derecha para añadir tu primer producto! 🚀"
+      "addFirst": "¡Toca el botón + abajo para añadir tu primer producto o abre el control de medicación!",
+      "addProduct": "Añadir Producto",
+      "addMed": "Medicación"
+    },
+    "medsButton": "Medicinas",
+    "guide": {
+      "title": "Guía Rápida",
+      "subtitle": "¿Cómo usar FreshTrack?",
+      "step1Title": "1. Control de Caducidad",
+      "step1Desc": "Toca el botón + abajo a la derecha, añade un producto o escanea el código de barras para recibir avisos a tiempo.",
+      "step2Title": "2. Recordatorio de Medicación",
+      "step2Desc": "Toca 'Medicinas' arriba a la derecha para añadir tus medicamentos y horarios. Marca cada toma con un toque.",
+      "step3Title": "3. Avisos y Copia de Seguridad",
+      "step3Desc": "Revisa tus productos próximos a vencer y haz copias de seguridad cuando quieras desde Ajustes.",
+      "gotIt": "Entendido",
+      "openMeds": "Ir a Medicinas"
     },
     "tip": {
       "title": "Consejo Rápido",
