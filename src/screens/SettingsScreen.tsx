@@ -244,7 +244,7 @@ const SettingsScreen: React.FC = () => {
               </View>
               <Text style={[styles.rowLabel, { color: colors.textLight }]}>{t('settings.version') || 'Version'}</Text>
             </View>
-            <Text style={[styles.versionText, { color: colors.textMuted }]}>1.2.2 (Build 10)</Text>
+            <Text style={[styles.versionText, { color: colors.textMuted }]}>1.2.2 (Build 11)</Text>
           </View>
         </View>
 

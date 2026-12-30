@@ -293,7 +293,7 @@ const HomeScreen: React.FC = () => {
                 </View>
               )}
             </View>
-          ) : null
+          ) : undefined
         }
       />
 

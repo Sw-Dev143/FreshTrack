@@ -1,4 +1,4 @@
-import * as FileSystem from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import * as DocumentPicker from 'expo-document-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -20,16 +20,15 @@ export const exportBackup = async () => {
 
     const jsonString = JSON.stringify(backupData, null, 2);
     const dateStr = new Date().toISOString().split('T')[0];
-    const fileUri = FileSystem.documentDirectory + `rafomrum-yedek-${dateStr}.json`;
+    const file = new File(Paths.document, `rafomrum-yedek-${dateStr}.json`);
 
     // 3. Write to file
-    await FileSystem.writeAsStringAsync(fileUri, jsonString, {
-      encoding: FileSystem.EncodingType.UTF8,
-    });
+    file.create({ overwrite: true });
+    await file.write(jsonString);
 
     // 4. Share / Save
     if (await Sharing.isAvailableAsync()) {
-      await Sharing.shareAsync(fileUri, {
+      await Sharing.shareAsync(file.uri, {
         mimeType: 'application/json',
         dialogTitle: 'FreshTrack Backup File',
       });
@@ -54,9 +53,8 @@ export const importBackup = async (onSuccess?: () => void) => {
 
     if (result.assets && result.assets.length > 0) {
       const fileUri = result.assets[0].uri;
-      const fileContent = await FileSystem.readAsStringAsync(fileUri, {
-        encoding: FileSystem.EncodingType.UTF8,
-      });
+      const file = new File(fileUri);
+      const fileContent = await file.text();
 
       const parsedData = JSON.parse(fileContent);
 
